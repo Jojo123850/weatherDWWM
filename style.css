@@ -1,0 +1,297 @@
+/* ============================================================
+   9A MÉTEO - ÉDITION ULTRA-INTERACTIVE & CINÉMATIQUE (2026)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /* Fond immersif animé */
+    background: radial-gradient(circle at 50% 50%, #1a2639 0%, #11141a 100%);
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* --- LE CHÂSSIS DU SMARTPHONE --- */
+main {
+    background: rgba(25, 28, 36, 0.75);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 44px;
+    padding: 35px 24px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+main:hover {
+    transform: translateY(-5px);
+}
+
+/* Texte par défaut "Ma météo" */
+main > div:first-child {
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+/* --- LA CARTE MÉTÉO INTERACTIVE (.city-row) --- */
+.city-row {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 28px;
+    padding: 25px;
+    margin-top: 10px;
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    animation: slideUp 0.5s ease-out;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* En-tête (Nom de la ville) */
+.city-row > div:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+#city {
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    animation: fadeIn 0.8s ease-in;
+}
+
+.weather-badge {
+    background: linear-gradient(135deg, #ff6b6b, #e74c3c);
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+}
+
+/* --- LA TEMPÉRATURE INTERACTIVE --- */
+#temp {
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: #ffffff;
+    text-align: center;
+    margin: 25px 0;
+    letter-spacing: -1px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 15px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#temp:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: scale(1.03);
+    color: #f1c40f; /* Change de couleur au survol */
+}
+
+/* Description textuelle */
+#desc {
+    font-size: 1.3rem;
+    font-weight: 500;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 15px;
+}
+
+/* Badge Coordonnées */
+#coord {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px 16px;
+    border-radius: 20px;
+    align-self: center;
+    letter-spacing: 0.3px;
+}
+
+/* --- BARRE DE RECHERCHE ULTRA-RÉACTIVE --- */
+.recherche {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 6px 8px;
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+}
+
+.recherche:focus-within {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.03);
+}
+
+#ville {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 1rem;
+    outline: none;
+}
+
+#ville::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Bouton "Rechercher" interactif */
+.recherche button {
+    background: #ffffff;
+    color: #1a1c23;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.recherche button:hover {
+    background: #e2e8f0;
+    transform: scale(0.96); /* Effet d'enfoncement physique */
+}
+
+/* --- ZONE DES FAVORIS ANIMÉE (#fav) --- */
+#fav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+}
+
+/* Bouton "Ajouter aux favoris" (<btn>) */
+#fav btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+#fav btn:hover {
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Lignes de favoris dynamiques au survol (générées en JS) */
+#fav > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeIn 0.4s ease-out;
+}
+
+#fav > div:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: scale(1.02); /* La ligne grossit doucement au survol */
+}
+
+#fav > div > span {
+    font-size: 1rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Boutons d'actions des favoris */
+#fav > div button {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Bouton "Voir" (btnSee) */
+#fav > div button:nth-of-type(2) {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#fav > div button:nth-of-type(2):hover {
+    background: #ffffff;
+    color: #1a1c23;
+    transform: translateY(-1px);
+}
+
+/* Bouton "Supprimer" (btnDel) */
+#fav > div button:nth-of-type(1) {
+    background: rgba(231, 76, 60, 0.15);
+    color: #ff6b6b;
+}
+
+#fav > div button:nth-of-type(1):hover {
+    background: #e74c3c;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Reset technique */
+#resultat { margin: 0; padding: 0; }
